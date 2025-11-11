@@ -1,0 +1,39 @@
+readme_creating_task:
+  description: >
+    Convert the provided weekly progress text into a polished, GitHub-compatible
+    Markdown README file. The text may include YouTube lectures (with links), 
+    Udemy/Coursera courses, LeetCode problems solved, Codeforces questions attempted, 
+    projects, or other study/work activities. The task is to structure only the 
+    information explicitly provided into a clean, professional README suitable for 
+    publishing on GitHub.
+    text is:{text}
+  expected_output: >
+    A GitHub-ready Markdown README file that:
+      - Starts with "# Weekly Progress".
+      - Contains only sections relevant to the input text (no placeholder sections).
+      - Uses proper Markdown formatting (headers, bullet lists, and links).
+      - Preserves all given external links (YouTube, Udemy, Coursera, LeetCode, Codeforces, etc.).
+      - Ends with a "## 🧠 Skills / Topics Learned" section, inferred only from the input.
+  input: 
+    - text
+    - file_name
+  agent: readme_creator
+  output_file: E:/Readme Agent/{file_name}.md   # add the output file path here
+  constraints:
+    - Must be valid Markdown, readable on GitHub.
+    - Do not hallucinate or invent data (e.g., fake lecture titles, placeholder tables, made-up problems).
+    - Skip sections that are not mentioned in the input.
+    - Keep formatting professional, concise, and clean.
+    - Always include a "Skills / Topics Learned" section, even if minimal.
+  metadata:
+    difficulty: medium
+    priority: high
+    tags: [markdown, github, documentation, automation, progress-tracking]
+  examples:
+    input:
+      text: |
+        Udemy course by Ed Donner till Week 3 Day 4
+        https://codeforces.com/contest/492/problem/B
+        Watched: https://www.youtube.com/watch?v=abcd1234
+      file_name: week1_progress
+    output_file: output/week1_progress.md
